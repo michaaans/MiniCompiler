@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "MiniCompiler"
+version = "0.0.1"
+description = "Мини-компилятор для упрощённого C-подобного языка"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "michaaans" }
+]
+keywords = [
+    "compiler",
+    "lexer",
+    "educational",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Repository = "https://github.com/michaaans/MiniCompiler"
+
+[project.scripts]
+compiler = "src.main:main"
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+exclude = ["tests", "tests.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v"
