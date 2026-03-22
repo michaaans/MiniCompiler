@@ -35,7 +35,9 @@ class TestScannerInterface:
         """get_line() отражает текущую позицию."""
         scanner = Scanner("x\ny")
         assert scanner.get_line() == 1
-        scanner.next_token()  # x на строке 1, после потребления x + \n → строка 2
+        scanner.next_token() # потребляем 'x'
+        assert scanner.get_line() == 1
+        scanner.next_token()  # потребляет 'y' (и \n в процессе пропуска пробелов)
         assert scanner.get_line() == 2
 
     def test_get_column(self) -> None:
